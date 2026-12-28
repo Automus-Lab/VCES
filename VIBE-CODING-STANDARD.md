@@ -314,6 +314,16 @@ Most workflow waste in agent-assisted development is not work steps but relay/co
 
 Streamlining never removes the quality gates: Tier B decisions, delete/payment approval, reviewer independence with finding verification, release-gate cross-review, and real-device acceptance before a Stable claim.
 
+### 12.6 Prevention by structure (day-0 checklist)
+
+Review catches defects; structure prevents them. A new app SHOULD set up the applicable items in its first batches, scaled to its assurance level (Section 3.1), not retrofit them after regressions appear:
+
+- [ ] **Shared UI components and design tokens** — cards, buttons, tables, modals, spacing/color/size tokens defined once; screens compose them instead of restyling per module, so consistency is structural.
+- [ ] **DOM/UI behavior tests from day 0** — navigation, modal open/close, form submit, empty/error/loading states automated alongside API/logic tests; manual browser checking is not the regression gate.
+- [ ] **Use case and threat model declared upfront** — single/multi-user, online/offline, platforms, trust boundaries recorded in the app plan; architecture supports the declared cases instead of discovering them late.
+- [ ] **Global-change rule and asset versioning** — global styles/helpers/defaults change only with every consumer checked (step 5); where static assets are served, they are versioned so stale caches cannot mask a release, with a visible version marker where the platform allows.
+- [ ] **Collect-first and freeze gates** — findings are collected into one loop batch, device acceptance sits at milestones, and where a milestone acceptance gate is agreed, new features wait until that milestone passes it.
+
 ## 13. Documentation baseline
 
 Maintain documentation that the project actually needs. A concise README and useful agent instructions may be sufficient for a small project. Add PROJECT-STANDARD, PROJECT-STATUS, CONTRIBUTING, SECURITY, CHANGELOG, architecture, or development documents only when they solve a real coordination, security, operational, or maintenance need. Do not create empty documents or duplicate the standard just to satisfy a checklist. Keep maintained documentation accurate and relevant.
