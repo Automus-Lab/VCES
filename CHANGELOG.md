@@ -8,6 +8,7 @@ All notable changes are recorded here. VCES uses Semantic Versioning for normati
 - Engineering Health Check rating anchors (evidence-based 0–5 definitions, claim-without-evidence cap) and Not assessed treatment (provisional normalized score, capped classification, gaps listed).
 - Reviewer independence definition in the automated loop (Section 12.2): non-author reviewer, diff-and-requirements review, blind first pass between lanes, same-model second session is not independent, disclose when independence is unavailable.
 - Anonymized validation summary (`docs/VALIDATION-SUMMARY.md`) with real-project outcomes, recorded costs, and lessons; linked from README.
+- Recommended example security tools table in the security-testing skill (OSV-Scanner/native audit, Gitleaks, Semgrep CE, Dependabot/Renovate; Production adds Trivy, OWASP ZAP, Syft + Cosign, CodeQL where licensing fits), with maintenance/license caveats. Examples only; the Standard remains tool-agnostic.
 
 ## [1.2.0] - 2026-12-28
 

@@ -19,6 +19,22 @@ Use during security-sensitive implementation, pre-release review, vulnerability 
 10. Apply the canonical release disposition in `VIBE-CODING-STANDARD.md` Section 6.6: unresolved Critical findings block routine release and require the formal approved risk/incident process for any permitted exception; active compromise is not eligible for an ordinary release exception. High findings require documented assessment and authorized disposition. Do not create a weaker skill-level exception.
 11. Re-test after relevant code, dependency, configuration, or infrastructure changes and after remediation; verify the regression test fails before the fix and passes after it.
 
+## Recommended example tools (free, checked 2026-12)
+
+Examples only — the Standard requires the control, not the tool. Pick one per category that fits the stack; do not run overlapping tools for the same category without a reason. Pin scanner versions and verify downloads/checksums like any other build tool (scanners themselves have had supply-chain incidents).
+
+| Category | Standard level | Production examples, when applicable | Notes |
+|---|---|---|---|
+| Dependency vulnerabilities | OSV-Scanner (osv.dev) or ecosystem-native audit (`npm audit`, `pip-audit`, `cargo audit`, `govulncheck`) | — | Manifest/lockfile/SBOM where supported; authoritative advisory sources |
+| Secret scanning | Gitleaks (git history + pre-commit) | — | Feature-complete, security patches only; successor Betterleaks — re-check before long-term adoption |
+| SAST (code patterns) | Semgrep CE | CodeQL where licensing fits (free for public repos; private use is paid) | Semgrep rules have their own license (internal, non-competing, non-SaaS use) — check it before adoption |
+| Dependency updates | Dependabot or Renovate | — | Review update PRs; never auto-merge blindly |
+| Container/IaC scanning | — | Trivy | One tool for images, IaC, secrets, SBOM; pin version and verify checksum |
+| DAST (running app) | — | OWASP ZAP baseline scan | Authorized targets only, isolated environment preferred |
+| SBOM / artifact signing | — | Syft (SBOM) + Cosign (signing) | When provenance is justified by risk or customer requirement |
+
+Basic level: dependency audit plus secret scanning is usually sufficient. A clean scan is evidence of a check, not proof of security (Standard Section 6.6).
+
 ## Verification
 - Tests are authorized, scoped, repeatable, and non-destructive by default.
 - Negative tests demonstrate denied access and rejected abuse cases.
