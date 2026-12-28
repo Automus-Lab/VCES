@@ -218,7 +218,27 @@ Measure or establish a credible baseline where feasible. Review CPU, memory, res
 
 Tests MUST be repeatable and relevant to risk. Include unit, integration, regression, acceptance, security, and performance tests as appropriate. Coverage percentages are indicators, not proof. Before release, verify applicable acceptance criteria, required tests/build, critical defect and security disposition, migration/recovery checks, configuration, documentation, version/changelog, final diff, artifact, deployment, and rollback readiness. Controls that do not apply to the project MUST be recorded as not applicable only when there is a clear reason; do not create work for hypothetical components.
 
-**Real-use flow test:** Before release, and always before calling a version Stable, exercise the target user's complete daily workflow end to end in sequence (for example, for a shop app: sell → stock decreases → report reflects the sale → backup → restore), not only isolated features. A flow that breaks between features is a release-blocking defect even when each feature passes alone. Record the exact flow tested and its result; an untested flow is reported as not run.
+### 9.1 Test strategy by assurance level
+
+- **Basic:** focused tests for core behavior and money/data calculations; manual run of the main user flow (the scaled real-use check).
+- **Standard:** automated unit + integration tests for changed behavior, regression test for every fixed defect, negative security tests for authorization boundaries, and the real-use flow test below.
+- **Production:** the Standard profile plus end-to-end tests of critical journeys, performance/load checks at realistic data volume, migration and restore tests against representative data, and device/platform matrix checks where applicable.
+
+Prefer many fast, focused tests and few slow end-to-end tests. Test user-visible behavior and contracts, not trivial implementation details. A test that cannot fail when the behavior breaks is not evidence.
+
+### 9.2 What must be tested
+
+Where the capability exists and the risk is relevant, tests MUST cover the following; depth scales with assurance level (a Basic app with no offline mode or migration path records those as not applicable with a reason, per Section 9): money/exact-quantity calculations including discount/tax/rounding boundaries (Section 7); idempotency and double-submit/retry duplicates; permitted and denied authorization, including cross-user/cross-tenant access (Section 6.1); input validation and error states; data migration, backup, and restore; offline queue and sync-conflict behavior (Section 8); and upgrade/install preserving existing user data. Every fixed defect gets a regression test that fails before the fix and passes after, unless the defect cannot be reproduced in a test, in which case the reason is recorded.
+
+### 9.3 Test quality rules
+
+- Tests MUST be deterministic: no dependence on wall-clock time, uncontrolled external network/services, test order, or shared mutable state (local or controlled test services are fine). A flaky test is a defect — fix it, or quarantine it with an owner and expiry; never retry-until-green to hide it.
+- Test data MUST be synthetic or anonymized; never use real customer/personal data, production secrets, or copied production databases in tests.
+- Tests MUST assert outcomes (values, state, denied access), not merely that code ran without throwing.
+- A check that did not run is reported **not run** or **blocked** with the reason, never passed. Skipped tests are listed with their reason; a growing skip list is a release risk, not a footnote.
+- Performance tests use realistic data volume for the target user; empty-database timings do not prove real-use performance.
+
+**Real-use flow test:** Before release, and always before calling a version Stable, exercise the target user's complete daily workflow end to end in sequence (Basic level: the main user flow, manually, is the scaled form; Standard and Production: the complete daily workflow) (for example, for a shop app: sell → stock decreases → report reflects the sale → backup → restore), not only isolated features. A flow that breaks between features is a release-blocking defect even when each feature passes alone. Record the exact flow tested and its result; an untested flow is reported as not run.
 
 A high health score never overrides a failed mandatory gate. Exceptions require an authorized decision, rationale, compensating controls, owner, and review/expiry. The critical-vulnerability exception process in Section 6 does not authorize release during active compromise.
 

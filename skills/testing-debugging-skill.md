@@ -23,3 +23,5 @@ Use when implementing or changing behavior, fixing defects, investigating regres
 
 ## Avoid
 Do not chase coverage percentages, test trivial implementation details, mask failures, add flaky tests, or rewrite unrelated code while debugging.
+
+Apply the testing standards in `VIBE-CODING-STANDARD.md` Section 9: strategy by assurance level (9.1), must-test areas such as money math, idempotency, denied authorization, migration/restore, and offline sync (9.2), and test quality rules — deterministic, synthetic/anonymized data only, outcome assertions, honest not-run reporting, realistic data volume (9.3).
