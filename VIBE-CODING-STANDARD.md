@@ -301,6 +301,19 @@ Each batch runs end to end in this order:
 
 Progress inside the envelope is silent; the owner receives one final report per batch, or an exception report when a stop condition or owner gate is hit. The report MUST distinguish Completed / Verified / Blocked / Pending, name the branch/commit/release evidence, state checks not run (including device-only checks), and disclose collaborator use: who or what reviewed, model or tool, requests/tokens/credits where known, and failures or fallbacks. Collaborator output is never presented as the implementer's own work.
 
+### 12.5 Streamlining — eliminate relay, keep gates
+
+Most workflow waste in agent-assisted development is not work steps but relay/confirm steps. The loop MUST absorb them instead of routing them through the owner:
+
+- No per-step approval or owner relay between agents inside the envelope; agents sync directly and ask the owner only at owner gates.
+- Status proof MUST be readable without owner sign-in or manual checking: where CI/automation exists it publishes its own status (Section 10); where it does not, the implementer records the evidence directly. Never ask the owner to fetch logs, screenshots, or confirmations the team can produce itself.
+- Batch fixes into one release after the full review/testing pass; do not tag a release per fix. Device/owner acceptance gates sit at milestones, not on every patch.
+- Deep-finding results are fixed in the same batch where worth fixing, not parked as a report that restarts the workflow later.
+- One approved backlog is the single source of truth; do not re-list or re-approve the same items each batch.
+- One final report per batch in the topic's own channel; no duplicate reports across channels or formats.
+
+Streamlining never removes the quality gates: Tier B decisions, delete/payment approval, reviewer independence with finding verification, release-gate cross-review, and real-device acceptance before a Stable claim.
+
 ## 13. Documentation baseline
 
 Maintain documentation that the project actually needs. A concise README and useful agent instructions may be sufficient for a small project. Add PROJECT-STANDARD, PROJECT-STATUS, CONTRIBUTING, SECURITY, CHANGELOG, architecture, or development documents only when they solve a real coordination, security, operational, or maintenance need. Do not create empty documents or duplicate the standard just to satisfy a checklist. Keep maintained documentation accurate and relevant.
