@@ -238,6 +238,13 @@ Where the capability exists and the risk is relevant, tests MUST cover the follo
 - A check that did not run is reported **not run** or **blocked** with the reason, never passed. Skipped tests are listed with their reason; a growing skip list is a release risk, not a footnote.
 - Performance tests use realistic data volume for the target user; empty-database timings do not prove real-use performance.
 
+### 9.4 Test design and AI-generated tests
+
+- Design tests from the requirement and acceptance criteria, not from the implementation: a test that merely mirrors the code passes even when the code is wrong. Use risk-based selection plus, where they fit, equivalence partitioning, boundary value analysis, decision tables, and state-transition testing.
+- Negative testing MUST cover the applicable abuse/error cases for the project's risks (Section 9.2) — invalid/empty input, wrong credentials, expired session, rate limits — not only the happy path.
+- AI-generated tests MUST be verified like AI-generated code: confirm each new test actually detects failure (it fails against the unfixed defect or a deliberately broken variant, and passes after), assertions check real outcomes, and no test is weakened, skipped, or deleted to make a suite green without a recorded reason.
+- Contract tests SHOULD protect API consumer/provider agreements where separate components or teams evolve independently; they complement, not replace, integration and end-to-end tests.
+
 **Real-use flow test:** Before release, and always before calling a version Stable, exercise the target user's complete daily workflow end to end in sequence (Basic level: the main user flow, manually, is the scaled form; Standard and Production: the complete daily workflow) (for example, for a shop app: sell → stock decreases → report reflects the sale → backup → restore), not only isolated features. A flow that breaks between features is a release-blocking defect even when each feature passes alone. Record the exact flow tested and its result; an untested flow is reported as not run.
 
 A high health score never overrides a failed mandatory gate. Exceptions require an authorized decision, rationale, compensating controls, owner, and review/expiry. The critical-vulnerability exception process in Section 6 does not authorize release during active compromise.
