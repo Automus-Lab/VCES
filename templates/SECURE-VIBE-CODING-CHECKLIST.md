@@ -25,7 +25,7 @@
 - [ ] Verify phone widths (360/390/430px) plus desktop regression, touch targets ≥44px, and record device-only checks as not run until a real-device test passes; do not call the version Stable before that test.
 - [ ] Run the target user's complete daily workflow end to end (not only isolated features) and record the exact flow and result.
 - [ ] Confirm testing standards (Section 9): strategy matches assurance level, must-test areas covered (money, idempotency, denied access, migration/restore, offline), regression test per fixed defect, deterministic tests with synthetic data, skipped/not-run checks listed with reasons.
-- [ ] For standing-envelope batches, confirm the automated loop ran in order (Section 12): deep finding, two independent reviewer lanes or disclosed fallback, fix, fixed-scope re-review/detail verify, full tests, smoke test, green-gate merge/release, one final report with collaborator disclosure.
+- [ ] For standing-envelope batches, confirm the automated loop ran in order (Section 12): deep finding, two independent reviewer lanes on different angles (threat/use-case/data/failure/platform/time), one lane where level scaling permits, or disclosed fallback, fix, fixed-scope re-review/detail verify, full tests, smoke test, green-gate merge/release, one final report with collaborator disclosure.
 
 ## 4. Evidence record
 
