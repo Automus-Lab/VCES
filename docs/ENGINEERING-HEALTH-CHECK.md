@@ -16,6 +16,19 @@ Scores summarize evidence; they are not certification and do not override mandat
 
 For numeric ratings, dimension score = rating / 5 × 100.
 
+**Rating anchors** — rate by evidence, not intention. The same anchors apply to every dimension; the dimension table lists what evidence to inspect.
+
+| Rating | Anchor |
+|---|---|
+| 0 | No control, or evidence shows it is broken/unsafe (for example, secrets in source, no authorization checks, data loss with no recovery). |
+| 1 | Exists only ad hoc: undocumented, depends on one person's memory, major known gaps, no verification. |
+| 2 | Partially in place: some areas covered, others not; checks exist but run inconsistently or results are not recorded. |
+| 3 | Defined and generally working: documented approach, applied to the important areas, spot-verified with evidence. |
+| 4 | Consistently implemented and verified: applied everywhere it should be, checks run repeatably, results recorded, exceptions owned. |
+| 5 | Measured and improving: trend data over time, targets set and met, lessons from incidents fed back into the control. |
+
+A claim without inspectable evidence rates at most 2. When two anchors seem to fit, choose the lower one and record what evidence would raise it.
+
 ## 2. Dimensions
 
 | Dimension | Weight | Evidence |
@@ -39,6 +52,8 @@ If a dimension is genuinely not applicable, mark it **N/A**, record the rational
 **Normalized score = sum(weighted points for applicable dimensions) / sum(weights for applicable dimensions) × 100**
 
 Do not mark a dimension N/A merely because evidence is missing or a check was not performed; use **Not assessed** and identify the evidence gap. At least one dimension must be applicable. N/A does not remove any relevant mandatory security, data-integrity, testing, or release gate.
+
+**Not assessed treatment:** Exclude Not assessed dimensions from both numerator and denominator; the denominator is the sum of weights of assessed applicable dimensions only. At least one dimension must be assessed — if none is, report no score, only the evidence gaps. Label any score with Not assessed dimensions **provisional**: report the calculated numeric score as-is, but cap its classification at Acceptable, and list every Not assessed dimension and its evidence gap beside the score. A provisional score is a planning aid, not a release argument; mandatory gates for unassessed areas still apply in full.
 
 ## 4. Classification
 

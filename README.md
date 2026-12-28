@@ -34,6 +34,7 @@ VCES is the source of engineering requirements. Instructions, skills, templates,
 | `templates/` | Optional project documents, checklists, and ADR templates |
 | `docs/ADOPTION-GUIDE.md` | Practical guidance for new and existing projects |
 | `docs/ENGINEERING-HEALTH-CHECK.md` | Optional evidence-based assessment |
+| `docs/VALIDATION-SUMMARY.md` | Anonymized real-project outcomes, costs, and lessons |
 | `docs/RELEASE-PROCESS.md` | Manual VCES Standard versioning and release guidance |
 | `docs/GITHUB-SECURITY-CONFIGURATION.md` | Optional GitHub security guidance for adopting projects |
 
@@ -84,4 +85,4 @@ This is a personal project release, not a public/open-source licensing grant. No
 
 ## Validation records
 
-Application-specific validation reports and proof-project records belong with their respective projects. They are not maintained in the VCES repository.
+Application-specific validation reports and proof-project records belong with their respective projects. They are not maintained in the VCES repository. Anonymized outcome summaries are collected in [docs/VALIDATION-SUMMARY.md](docs/VALIDATION-SUMMARY.md).

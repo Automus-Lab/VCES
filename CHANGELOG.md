@@ -4,6 +4,11 @@ All notable changes are recorded here. VCES uses Semantic Versioning for normati
 
 ## [Unreleased]
 
+### Added
+- Engineering Health Check rating anchors (evidence-based 0–5 definitions, claim-without-evidence cap) and Not assessed treatment (provisional normalized score, capped classification, gaps listed).
+- Reviewer independence definition in the automated loop (Section 12.2): non-author reviewer, diff-and-requirements review, blind first pass between lanes, same-model second session is not independent, disclose when independence is unavailable.
+- Anonymized validation summary (`docs/VALIDATION-SUMMARY.md`) with real-project outcomes, recorded costs, and lessons; linked from README.
+
 ## [1.2.0] - 2026-12-28
 
 Includes the previously proposed 1.1.0 security refinement, which was never published separately, plus the standards and automated loop method added since. New backward-compatible requirements, so a MINOR release.
