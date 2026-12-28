@@ -233,13 +233,49 @@ AI agents MUST read repository instructions, inspect actual code and Git state, 
 
 Obtain approval before destructive data operations, production deployment, consequential security-policy changes, credential rotation, external-service changes, or merging/deleting important branches unless an explicit standing policy authorizes the action. Never expose secrets.
 
-**App auto loop (standing-envelope execution):** Where the owner has granted a standing envelope for an app that explicitly names its scope (including whether merge, release publication, and production deployment are authorized), each approved batch runs end to end without per-step approval for actions inside that scope; any action the envelope does not name keeps its normal approval requirement: batch from the approved backlog → deep finding (Section 4.2) → implement in an isolated clone/worktree → parallel review by two independent reviewer lanes (different models/tools where available; if a lane is unavailable or out of quota, switch to the designated fallback lane immediately instead of stalling) → fix all findings worth fixing → fixed-scope re-review and per-scope detail verification → full tests → headless/VM smoke test → merge and release only if all gates are green → report the final result → owner real-device test before the next batch. Stop and report instead of releasing on CI failure, an unresolved High finding, scope drift, or a resource limit the owner set (for example, Actions storage above the owner's threshold). Owner gates remain: real-device test; Tier B decisions at the release gate — Tier B means new features, dependency major upgrades, database/schema changes, and security/crypto changes; delete and payment (exact approval); and an exhausted backlog. Reviewer effort SHOULD match the work: documentation and standard-text changes do not need maximum-effort review. Collaborator use MUST be disclosed in the report (who/what reviewed, model or tool, requests/tokens/credits where known, failures and fallbacks); collaborator output is never presented as the implementer's own work, and the implementer verifies findings before acting on them.
+Where the owner has granted a standing envelope, batches run through the automated loop method in Section 12 without per-step approval inside that envelope's named scope.
 
-## 12. Documentation baseline
+## 12. Automated loop method (app auto loop)
+
+The automated loop is the default execution method for app coding work under a standing envelope: approval is granted once for a named scope, not per step, so the owner is never a relay between agents, reviewers, and release steps. It applies to all coding work in the app, not only bug fixes.
+
+### 12.1 Preconditions
+
+- **Standing envelope:** The owner grants the envelope once, explicitly naming its scope, including whether branch push, merge, release publication, and production deployment are authorized. Any action the envelope does not name keeps its normal approval requirement (Section 11).
+- **Approved backlog:** Batches are drawn only from owner-approved backlog items. The loop MUST NOT invent scope; unchosen backlog items stay unimplemented.
+- **Owner gates:** The loop stops for the owner only at: real-device test (Section 3.5); Tier B decisions at the release gate — Tier B means new features, dependency major upgrades, database/schema changes, and security/crypto changes; delete and payment, which always need exact approval; and an exhausted backlog.
+- **Data limits:** Reviewer/collaborator packets MUST be scanned before sending; credentials, secrets, and personal/customer data never go to a collaborator lane outside its approved data class.
+
+### 12.2 Loop steps
+
+Each batch runs end to end in this order:
+
+1. **Batch** — select the next approved backlog items as one coherent batch. Batch fixes together; do not tag a release per minor fix.
+2. **Deep finding** — dead/duplicate/over-engineered code and bug hunt over the touched scope (Section 4.2), findings verified against the code and batched into the same loop.
+3. **Implement** — in an isolated clone/worktree, smallest coherent change, tests added or updated with the change.
+4. **Parallel review** — two independent reviewer lanes (different models, tools, or people where available) review the same diff in parallel. If a lane is unavailable, out of quota, or fails, switch to the designated fallback lane immediately instead of stalling or retrying against a provider limit.
+5. **Fix** — fix all findings worth fixing; verify each finding against the code before acting, and record why any finding is not fixed.
+6. **Re-review and detail verify** — fixed-scope re-review of the fixes plus per-scope detail verification (each changed area checked against its requirement, not only the diff as a whole).
+7. **Full tests** — the project's full test suite, not only touched-area tests.
+8. **Smoke test** — headless/VM smoke test of the running app (server/API/UI as applicable, including supported widths per Section 3.5). Device-only checks stay listed as not run until the owner device test.
+9. **Merge and release** — only if every applicable gate is green: tests pass; no unresolved High finding and no release-blocking security disposition (Section 6.6, including the critical-vulnerability block); the real-use flow test and release/rollback readiness checks pass (Section 9); no scope drift; and resource limits the owner set (for example, CI/Actions storage) are within threshold. Otherwise stop and report instead of releasing. A loop release is a testable build for the owner device test; it MUST NOT be called Stable until that test passes (Section 3.5).
+10. **Report, then device test** — one final report (Section 12.4), then the owner real-device test before the next batch starts and before any Stable claim.
+
+### 12.3 Reviewer lanes and effort
+
+- Route each subtask to the lane whose measured performance fits it (hard coding/security review to the strongest available lane, routine or bulk work to cheaper lanes); do not stick to one lane when evidence or availability changes.
+- Reviewer effort SHOULD match the work: hard security/architecture and release verdicts justify high effort; documentation and standard-text changes do not need maximum-effort review.
+- A lane failure (timeout, quota, provider error) is disclosed in the report with the fallback used; a provider rate limit or lock stops that lane — never rotate accounts or connectors to evade it.
+
+### 12.4 Reporting
+
+Progress inside the envelope is silent; the owner receives one final report per batch, or an exception report when a stop condition or owner gate is hit. The report MUST distinguish Completed / Verified / Blocked / Pending, name the branch/commit/release evidence, state checks not run (including device-only checks), and disclose collaborator use: who or what reviewed, model or tool, requests/tokens/credits where known, and failures or fallbacks. Collaborator output is never presented as the implementer's own work.
+
+## 13. Documentation baseline
 
 Maintain documentation that the project actually needs. A concise README and useful agent instructions may be sufficient for a small project. Add PROJECT-STANDARD, PROJECT-STATUS, CONTRIBUTING, SECURITY, CHANGELOG, architecture, or development documents only when they solve a real coordination, security, operational, or maintenance need. Do not create empty documents or duplicate the standard just to satisfy a checklist. Keep maintained documentation accurate and relevant.
 
-## 13. Engineering health and exceptions
+## 14. Engineering health and exceptions
 
 Use [the Engineering Health Check](docs/ENGINEERING-HEALTH-CHECK.md). Scores summarize evidence and do not override mandatory gates. Exceptions MUST be scoped, approved by the appropriate owner, and time-bound where possible. Review the standard periodically and after significant incidents or changes.
 

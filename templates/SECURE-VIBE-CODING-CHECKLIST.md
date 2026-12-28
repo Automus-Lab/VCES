@@ -24,6 +24,7 @@
 - [ ] Confirm the deep-finding pass (dead/duplicate/over-engineered code and bugs in touched scope) was run and each finding verified against the code before fixing.
 - [ ] Verify phone widths (360/390/430px) plus desktop regression, touch targets ≥44px, and record device-only checks as not run until a real-device test passes; do not call the version Stable before that test.
 - [ ] Run the target user's complete daily workflow end to end (not only isolated features) and record the exact flow and result.
+- [ ] For standing-envelope batches, confirm the automated loop ran in order (Section 12): deep finding, two independent reviewer lanes or disclosed fallback, fix, fixed-scope re-review/detail verify, full tests, smoke test, green-gate merge/release, one final report with collaborator disclosure.
 
 ## 4. Evidence record
 
