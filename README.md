@@ -74,10 +74,9 @@ VCES does not prescribe a programming language, framework, hosting provider, arc
 
 ## Version and release status
 
-- **Current release:** `v1.0.0` — Personal-use release, finalized 2026-11-20.
-- **Proposed next release:** `v1.1.0` — focused security refinement; pending review and publication.
+- **Current release:** `v1.2.0` — released 2026-12-28. Includes the previously proposed 1.1.0 security refinement (never published separately), money/offline/device/real-use standards, assurance-level criteria, and the Section 12 automated loop method.
 - **Scope:** The VCES Standard and its supporting guidance in this repository.
-- **Latest refinement:** Production runtime inventory/advisory assessment, vulnerability remediation ownership, and post-update verification.
+- **Latest refinement:** Automated loop method, deep-finding step, device/mobile and real-use flow gates, money/transaction integrity, and offline behavior.
 - **Maintenance:** Future changes will be recorded under [Unreleased](CHANGELOG.md) and assigned a version when deliberately released.
 - **Versioning:** Normative standard releases follow Semantic Versioning. See the [manual release process](docs/RELEASE-PROCESS.md).
 

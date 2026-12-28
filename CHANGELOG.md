@@ -4,25 +4,25 @@ All notable changes are recorded here. VCES uses Semantic Versioning for normati
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-28
+
+Includes the previously proposed 1.1.0 security refinement, which was never published separately, plus the standards and automated loop method added since. New backward-compatible requirements, so a MINOR release.
+
 ### Added
 - Money/transaction integrity (Section 7): exact decimal/minor-unit arithmetic, one defined discount/tax/rounding order, and idempotency so retries or double-submits cannot create duplicate transactions.
 - Offline behavior (Section 8): core flows work offline or degrade honestly, visible unsynced state, duplicate-safe sync retry, and conflict handling that cannot silently lose data.
 - Device/mobile test gate (Section 3.5): for phone-targeted interfaces, 360/390/430px widths (or project-recorded supported widths) plus desktop regression, ≥44px touch targets, and no Stable claim before a real-device test; device-only checks reported as not run. Section 3.5/3.6 heading order corrected.
 - Deep finding as an explicit batch step (Section 4.2): dead/duplicate/over-engineered code and bug hunt over the touched scope, findings verified against the code and batched into the same loop.
 - Real-use flow test (Section 9): the target user's complete daily workflow exercised end to end before release/Stable.
-- Automated loop method (new Section 12; Documentation baseline and Engineering health renumbered to Sections 13–14): dedicated method section covering standing-envelope preconditions and approved backlog, the ten loop steps (batch → deep finding → implement → parallel review → fix → re-review/detail verify → full tests → smoke test → green-gate merge/release → report → owner device test), reviewer-lane routing/fallback/effort, owner gates (device test, Tier B new-feature/major-upgrade/schema/security decisions, delete/payment, exhausted backlog), and final-report/collaborator disclosure. Checklist and templates updated to match.
+- Assurance-level selection criteria and minimum profiles (Section 3.1, Adoption Guide): highest applicable factor decides Basic/Standard/Production, recorded with reason and re-evaluated on change; automated loop depth scales with level and the standing envelope is explicitly optional.
+- Automated loop method (new Section 12; Documentation baseline and Engineering health renumbered to Sections 13–14): dedicated method section covering standing-envelope preconditions and approved backlog, the ten loop steps (batch → deep finding → implement → parallel review → fix → re-review/detail verify → full tests → smoke test → green-gate merge/release → report + owner device test), reviewer-lane routing/fallback/effort, owner gates (device test, Tier B new-feature/major-upgrade/schema/security decisions, delete/payment, exhausted backlog), and final-report/collaborator disclosure. Checklist and templates updated to match.
 
 ### Changed
 - Reduce duplicated repository policy in agent instructions; retain repository-specific navigation, skill selection, and maintenance constraints.
 - Refocus optional project-standard and security-review templates on project-specific decisions, control applicability, and evidence while retaining useful project testing, operational, and actionable security prompts.
 - Remove obsolete historical implementation plans and automation design notes that conflict with the current Markdown-first repository direction.
 
-## [1.1.0] - Proposed 2026-11-22 (pending review and publication)
-
-Focused security refinement; existing architecture, skills structure, and Markdown-first maintenance model are unchanged.
-
-### Changed
-- Strengthen Section 6.5 with proportionate inventory and vendor-advisory assessment for externally reachable and security-critical production runtime components, including web servers, proxies, ingress, container/base images, operating systems, and kernels.
+- Strengthen Section 6.5 (from proposed 1.1.0 security refinement) with proportionate inventory and vendor-advisory assessment for externally reachable and security-critical production runtime components, including web servers, proxies, ingress, container/base images, operating systems, and kernels.
 - Strengthen Section 6.6 with vulnerability ownership, remediation targets, documented risk disposition, and post-remediation verification that the intended fix is active in production.
 - Clarify that host OS/kernel patch status must be assessed separately from application, proxy, and container updates.
 - Extend the Infrastructure Security Skill with runtime inventory, advisory triage, patch verification, and independent host/kernel checks.

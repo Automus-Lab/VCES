@@ -14,13 +14,13 @@ The agent should infer Build, Audit, Fix, or Explain intent and follow the corre
 
 ## 2. Apply the right level of control
 
-| Level | Suitable for | Focus |
+| Level | Choose when | Minimum profile |
 |---|---|---|
-| Basic | Small, low-risk standalone apps | Correct functionality, safe input/data handling, essential tests |
-| Standard | Actively maintained applications | Maintainable structure, relevant tests, security, repeatable checks |
-| Production | Business-critical or externally exposed systems | Risk-specific security, recovery, monitoring, release and operational readiness |
+| Basic | Single user/small trusted team, no payment or sensitive data, not publicly exposed, failure = inconvenience | Focused tests, self-review, essential security controls |
+| Standard | Any of: real users/customers; business data whose loss/corruption disrupts work; actively maintained; internet/multi-device/multi-user | Relevant automated tests, independent review of material changes, backup/restore and release gates |
+| Production | Money movement, sensitive/regulated data, public exposure, many dependent users, failure = financial/legal/safety harm | Full security/testing/recovery/release controls; full automated loop under a standing envelope |
 
-Choose based on impact, exposure, data sensitivity, and operational dependency—not repository size or developer experience. These levels guide the depth of assurance; they are not separate architectures or fixed checklists.
+Choose based on impact, exposure, data sensitivity, and operational dependency—not repository size or developer experience. The highest applicable factor decides; when in doubt, choose the higher level. Record the level and its reason in the project instructions and re-evaluate when exposure, data, or users change. These levels guide the depth of assurance; they are not separate architectures or fixed checklists. Loop depth scales with level: Basic may use one reviewer lane, Standard two lanes for material batches, Production the full loop where a standing envelope is granted (the envelope itself is optional; Standard Section 12).
 
 ## 3. New project — Build
 

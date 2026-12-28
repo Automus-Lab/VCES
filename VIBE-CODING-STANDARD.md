@@ -1,6 +1,6 @@
 # Vibe Coding Engineering Standard (VCES)
 
-**Version:** 1.1.0 · **Status:** Proposed release · **Proposed release date:** 2026-11-22 · **Scope:** Human-led, AI-assisted, and hybrid software engineering
+**Version:** 1.2.0 · **Status:** Released · **Release date:** 2026-12-28 · **Scope:** Human-led, AI-assisted, and hybrid software engineering
 
 ## 1. Purpose and authority
 
@@ -31,7 +31,10 @@ VCES MUST be applied proportionately. Choose the simplest solution that satisfie
 
 - Start with the smallest maintainable design; add layers, abstractions, services, frameworks, dependencies, and infrastructure only when justified by a current requirement or evidenced risk.
 - Do not design for hypothetical scale, speculative future features, or fashionable patterns.
-- Select Basic, Standard, or Production controls using impact, exposure, data sensitivity, and operational dependency—not app size or developer preference.
+- Select Basic, Standard, or Production controls using impact, exposure, data sensitivity, and operational dependency—not app size or developer preference. The highest applicable factor decides the level; when in doubt, choose the higher level. Record the chosen level and its reason in the project instructions, and re-evaluate it whenever exposure, data, or users change.
+  - **Basic:** single user or small trusted team; no payment or sensitive personal data; not publicly exposed; failure means inconvenience and data is easily recoverable. Minimum profile: focused tests, self-review, essential security controls.
+  - **Standard:** real users or customers; business data whose loss or corruption disrupts work; actively maintained; internet-connected, multi-device, or multi-user. Minimum profile: relevant automated tests, independent review of material changes, backup/restore and release gates in Sections 7 and 9.
+  - **Production:** money movement, sensitive or regulated data, public exposure, or many dependent users; failure can cause financial, legal, or safety harm. Minimum profile: full security, testing, recovery, and release controls (Sections 6, 7, 9), and the full automated loop where a standing envelope is granted (Section 12).
 - Small, low-risk work MAY use a short plan and focused tests. Material changes require explicit acceptance criteria and proportionate review. High-impact or externally exposed systems require stronger security, recovery, and release controls.
 - Create ADRs only for consequential decisions. Do not create documents, tests, automation, or process steps that add no meaningful assurance.
 - Reuse existing project capabilities before adding new dependencies or services. Prefer removing unnecessary complexity when doing so is safe.
@@ -237,7 +240,7 @@ Where the owner has granted a standing envelope, batches run through the automat
 
 ## 12. Automated loop method (app auto loop)
 
-The automated loop is the default execution method for app coding work under a standing envelope: approval is granted once for a named scope, not per step, so the owner is never a relay between agents, reviewers, and release steps. It applies to all coding work in the app, not only bug fixes.
+The automated loop is the default execution method for app coding work under a standing envelope: approval is granted once for a named scope, not per step, so the owner is never a relay between agents, reviewers, and release steps. It applies to all coding work in the app, not only bug fixes. The envelope itself is optional: without one, the Section 4 lifecycle and normal approval gates apply, and no loop step authorizes an action the owner has not approved. Loop depth scales with the project's assurance level (Section 3.1): Basic projects MAY use one reviewer lane (or self-review with focused tests for minor batches) and a proportionate smoke test; Standard projects use two reviewer lanes for material batches and MAY use one for minor batches; Production projects under an envelope MUST run the full loop. Owner gates and stop conditions apply at every level.
 
 ### 12.1 Preconditions
 
