@@ -14,11 +14,16 @@
 - [ ] Keep secrets out of source, prompts, logs, browser bundles, and artifacts; review dependency provenance and vulnerabilities.
 - [ ] Verify public exposure, least privilege, TLS/session/debug settings, and isolation of databases, caches, queues, and admin interfaces.
 - [ ] Review privacy, data minimization, retention, deletion, and audit requirements.
+- [ ] Verify money/exact-quantity math uses decimal or minor-unit arithmetic with one defined discount/tax/rounding order; confirm retried or double-submitted operations are idempotent and cannot create duplicate transactions.
+- [ ] Verify offline behavior where connectivity is unreliable: core flows work or degrade honestly, unsynced state is visible, sync retry cannot duplicate, and conflicts cannot silently lose data.
 
 ## 3. Verification and recovery
 - [ ] Run relevant negative security tests, regression checks, scans, and build; clearly record checks not run.
 - [ ] Verify data migrations, backup/restore, rollback, and recovery readiness where applicable.
 - [ ] Review the complete diff and resolve release-blocking findings; document authorized disposition for remaining risks.
+- [ ] Confirm the deep-finding pass (dead/duplicate/over-engineered code and bugs in touched scope) was run and each finding verified against the code before fixing.
+- [ ] Verify phone widths (360/390/430px) plus desktop regression, touch targets ≥44px, and record device-only checks as not run until a real-device test passes; do not call the version Stable before that test.
+- [ ] Run the target user's complete daily workflow end to end (not only isolated features) and record the exact flow and result.
 
 ## 4. Evidence record
 

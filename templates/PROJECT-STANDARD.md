@@ -54,7 +54,7 @@ Record only risks and controls specific to the project's domain, data, integrati
 | Performance | | |
 | Build / package | | |
 
-Record project-specific test data, fixtures, environment, and known gaps.
+Record project-specific test data, fixtures, environment, and known gaps. Include the target user's complete daily workflow as one end-to-end journey, supported phone widths (default 360/390/430px plus desktop), the real-device test required before Stable, offline/sync expectations, and money-math/idempotency rules where applicable.
 
 ## 6. Coding and quality conventions
 - Formatting / lint / type checks:

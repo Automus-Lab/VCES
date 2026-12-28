@@ -89,10 +89,6 @@ Skills are optional focused references, not mandatory rituals. Read only relevan
 
 Load the smallest relevant set; do not load all skills by default. The canonical Standard takes precedence over skill guidance. Security severity and release decisions MUST follow Section 6.6; supporting skills MUST NOT introduce weaker or conflicting exception rules.
 
-## 3.6 Audit finding format
-
-Each audit finding MUST include **Severity** (Critical/High/Medium/Low/Informational), **Finding**, **Evidence** (file/line, configuration, test, or reproducible observation), **Impact**, **Recommended fix**, and **Confidence/status** (Confirmed/Suspected/Not verified). Order by severity and impact. State audit scope and checks not run; never present suspicion as confirmed fact.
-
 ## 3.5 UI/UX quality gates
 
 For material user-facing changes, agents MUST apply two lightweight gates. Scale the checks to the change; do not create separate documents or add tools unless they provide real value.
@@ -103,12 +99,18 @@ For material user-facing changes, agents MUST apply two lightweight gates. Scale
 - Resolve material ambiguity or state assumptions explicitly. Keep the brief in the task or existing project notes; a standalone design document is not required.
 
 **After implementation — verification gate**
-- Inspect the actual rendered interface at representative narrow and wide viewports when a browser/rendering environment is available.
+- Inspect the actual rendered interface at representative narrow and wide viewports when a browser/rendering environment is available. For phone-targeted interfaces, check at least 360px, 390px, and 430px widths plus a desktop width for regression, unless the project records different supported widths.
+- Touch targets SHOULD be at least 44×44px on touch interfaces; smaller targets require a recorded reason.
+- Emulator, VM, and headless smoke tests do not replace a real-device test. An app MUST NOT be called Stable (or equivalent) until its critical journeys have passed on a real target device, including install/update and data preservation where applicable. Checks that only a real device can prove (native bridges, keystore/secure storage, sensors, printing, OS permission flows) MUST be listed as device-only and reported as not run until performed there.
 - Exercise critical interactions and relevant states; check keyboard operation, visible focus, semantics, accessibility, overflow, visual consistency, and runtime/console errors as applicable.
 - Run proportionate UI tests and review the complete diff for regressions.
 - If rendering, assistive technology, or a required environment is unavailable, mark that check **not run** or **blocked**, explain why, and report the residual risk. Source review or successful compilation MUST NOT be described as visual verification.
 
 Tiny cosmetic changes MAY use a proportionate self-check. Backend-only changes are out of scope. Use `skills/ux-design-skill.md`, `skills/frontend-design-skill.md`, `skills/design-system-skill.md`, `skills/accessibility-skill.md`, and `skills/ui-quality-review-skill.md` only when their triggers apply.
+
+## 3.6 Audit finding format
+
+Each audit finding MUST include **Severity** (Critical/High/Medium/Low/Informational), **Finding**, **Evidence** (file/line, configuration, test, or reproducible observation), **Impact**, **Recommended fix**, and **Confidence/status** (Confirmed/Suspected/Not verified). Order by severity and impact. State audit scope and checks not run; never present suspicion as confirmed fact.
 
 ## 4. Engineering lifecycle
 
@@ -123,6 +125,8 @@ Before making changes, reconcile the requested outcome with the actual implement
 ### 4.2 Assess and plan
 
 For material work, define the objective, scope, current behavior, root cause, affected interfaces/data, risks, acceptance criteria, verification commands, approval points, and rollback considerations. Routine low-risk changes may use a short plan; broad refactors, migrations, security-sensitive work, and production changes need explicit plans and review.
+
+**Deep finding before a batch:** Before implementing a batch of changes in existing code, run a deep-finding pass over the touched scope for dead code, duplication, over-engineering, and bugs. An independent reviewer (a different model, tool, or person than the implementer) SHOULD perform or check this pass. Every finding MUST be verified against the actual code (for example, caller/reference search) before it is acted on; unverified findings are reported as suspected, not fixed blindly. Verified findings worth fixing SHOULD be batched into the same work loop instead of spawning separate minor-fix releases, unless the owner directs otherwise.
 
 ### 4.3 Implement
 
@@ -197,15 +201,21 @@ Security MUST be considered throughout design, implementation, review, and opera
 
 Projects that store/process data MUST define data ownership/classification/retention, consistency rules, migration and rollback strategy, backup scope/frequency/access/retention, and recovery objectives proportionate to impact. Test migrations against representative data. Destructive data operations require explicit authorization and a verified recovery plan. A backup is not proven until restore has been tested.
 
+**Money and transaction integrity:** Where an app computes money or other exact quantities, calculations MUST use exact decimal or integer minor-unit arithmetic, never binary floating point for stored or charged amounts. Discount, tax, fee, and rounding order MUST be defined in one place, applied consistently, and covered by tests including boundary and rounding cases. State-changing operations that can be retried or double-submitted (form resubmit, double tap, network retry, queue redelivery) MUST be idempotent: use idempotency keys, unique constraints, or equivalent guards so a repeat cannot create a duplicate transaction, charge, or record. Client-side button disabling alone is not a duplicate-prevention control.
+
 AI-assisted implementations MUST distinguish real, verified data from synthetic, demo, test, inferred, or unavailable data. MUST NOT fabricate business records, analytics, API results, transaction outcomes, or operational status and present them as real. Mock data and simulated integrations MUST be clearly identified. When data is unavailable or unverified, represent that state honestly rather than substituting invented values; handle loading, empty, error, and unavailable states appropriately.
 
 ## 8. Performance and reliability
 
 Measure or establish a credible baseline where feasible. Review CPU, memory, resource lifetimes, database query plans/indexes/transactions, network and file I/O, latency, caching/invalidation, timeouts, retries, concurrency, and failure handling. Optimize evidenced bottlenecks; avoid speculative complexity and unbounded retries, queues, caches, or resource use.
 
+**Offline behavior:** Where users work with unreliable connectivity, core flows MUST keep working offline or degrade honestly: show the offline/unsynced state, never present unsynced or stale data as confirmed, and queue changes for sync with retry that cannot create duplicates (see Section 7 idempotency). Sync conflicts MUST have a defined resolution that does not silently lose user data. If offline use is not supported, that limitation MUST be stated where users will see it before they depend on the app.
+
 ## 9. Testing and release gates
 
 Tests MUST be repeatable and relevant to risk. Include unit, integration, regression, acceptance, security, and performance tests as appropriate. Coverage percentages are indicators, not proof. Before release, verify applicable acceptance criteria, required tests/build, critical defect and security disposition, migration/recovery checks, configuration, documentation, version/changelog, final diff, artifact, deployment, and rollback readiness. Controls that do not apply to the project MUST be recorded as not applicable only when there is a clear reason; do not create work for hypothetical components.
+
+**Real-use flow test:** Before release, and always before calling a version Stable, exercise the target user's complete daily workflow end to end in sequence (for example, for a shop app: sell → stock decreases → report reflects the sale → backup → restore), not only isolated features. A flow that breaks between features is a release-blocking defect even when each feature passes alone. Record the exact flow tested and its result; an untested flow is reported as not run.
 
 A high health score never overrides a failed mandatory gate. Exceptions require an authorized decision, rationale, compensating controls, owner, and review/expiry. The critical-vulnerability exception process in Section 6 does not authorize release during active compromise.
 
@@ -222,6 +232,8 @@ CI and automated workflows are OPTIONAL for projects where their setup and maint
 AI agents MUST read repository instructions, inspect actual code and Git state, distinguish facts from assumptions, identify risks, make the smallest coherent change, add/update tests and docs, run available verification, inspect the final diff, and report exact outcomes. They MUST NOT fabricate tests, files, commits, CI status, or deployment success.
 
 Obtain approval before destructive data operations, production deployment, consequential security-policy changes, credential rotation, external-service changes, or merging/deleting important branches unless an explicit standing policy authorizes the action. Never expose secrets.
+
+**App auto loop (standing-envelope execution):** Where the owner has granted a standing envelope for an app that explicitly names its scope (including whether merge, release publication, and production deployment are authorized), each approved batch runs end to end without per-step approval for actions inside that scope; any action the envelope does not name keeps its normal approval requirement: batch from the approved backlog → deep finding (Section 4.2) → implement in an isolated clone/worktree → parallel review by two independent reviewer lanes (different models/tools where available; if a lane is unavailable or out of quota, switch to the designated fallback lane immediately instead of stalling) → fix all findings worth fixing → fixed-scope re-review and per-scope detail verification → full tests → headless/VM smoke test → merge and release only if all gates are green → report the final result → owner real-device test before the next batch. Stop and report instead of releasing on CI failure, an unresolved High finding, scope drift, or a resource limit the owner set (for example, Actions storage above the owner's threshold). Owner gates remain: real-device test; Tier B decisions at the release gate — Tier B means new features, dependency major upgrades, database/schema changes, and security/crypto changes; delete and payment (exact approval); and an exhausted backlog. Reviewer effort SHOULD match the work: documentation and standard-text changes do not need maximum-effort review. Collaborator use MUST be disclosed in the report (who/what reviewed, model or tool, requests/tokens/credits where known, failures and fallbacks); collaborator output is never presented as the implementer's own work, and the implementer verifies findings before acting on them.
 
 ## 12. Documentation baseline
 
