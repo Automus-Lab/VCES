@@ -31,6 +31,7 @@ VCES is the source of engineering requirements. Instructions, skills, templates,
 | `skills/` | Focused guidance for planning, architecture, security, testing, UX, frontend design, accessibility, and UI review |
 | `security/` | Domain-specific security guidance; consult only when relevant |
 | `docs/SECURITY-STANDARDS-MAPPING.md` | Informative crosswalk to established external security standards |
+| `docs/ENGINEERING-STANDARDS-MAPPING.md` | Informative crosswalk to architecture, testing, UX, reliability, API, and delivery references |
 | `templates/` | Optional project documents, checklists, and ADR templates |
 | `docs/ADOPTION-GUIDE.md` | Practical guidance for new and existing projects |
 | `docs/ENGINEERING-HEALTH-CHECK.md` | Optional evidence-based assessment |
