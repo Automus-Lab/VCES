@@ -5,6 +5,7 @@ All notable changes are recorded here. VCES uses Semantic Versioning for normati
 ## [Unreleased]
 
 ### Added
+- Third validation case in `docs/VALIDATION-SUMMARY.md`: browser-only POS app applied in a hosted AI coding environment (2 High / 5 Medium findings fixed, 47.5/100 provisional, Not Release Ready), including friction the applying agent reported with client-only security rules, Git/CI-centric sections, and strict health anchors.
 - Second validation case in `docs/VALIDATION-SUMMARY.md`: a different project applied VCES v1.2.0 at Production level, producing a provisional 62.5/100 score, Not Release Ready status, named not-run checks, and an owner decision list for open dependency advisories.
 - Engineering Health Check rating anchors (evidence-based 0–5 definitions, claim-without-evidence cap) and Not assessed treatment (provisional normalized score, capped classification, gaps listed).
 - Reviewer independence definition in the automated loop (Section 12.2): non-author reviewer, diff-and-requirements review, blind first pass between lanes, same-model second session is not independent, disclose when independence is unavailable.

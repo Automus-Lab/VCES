@@ -34,6 +34,23 @@ A second, different project applied VCES from this repository through an AI codi
 
 **Lesson:** applying the Standard to a project it was not written for produced an honest provisional score, a blocked release claim, and a concrete owner decision list — in this run the evidence-honesty and not-run reporting rules were applied as written. The project remains not Stable at last record, with advisory disposition and the not-run checks still open.
 
+## Case 3 — Browser-only POS app in an AI coding environment, Dec 2026
+
+The Standard was applied from this repository inside a hosted AI coding environment with no Git/CI access (owner-directed, 2026-12-30), at the Standard assurance level with the Section 3.1 reasoning recorded in the project. A follow-up evidence prompt produced a detailed self-report; figures below are that report's claims, not independently re-verified.
+
+**What the application produced**
+- Findings fixed with severity (Standard mapping shown for the High items): 2 High (statement-of-account balances including voided-invoice payments, Sections 7/9.2; backup-restore validation gaps and an unpersisted restore audit log, Sections 6.2/6.3/7), 5 Medium (spreadsheet-import NaN/size caps, demo-login gate ignored, local auto-backup silencing the off-device reminder, checkout/edit validation and idempotency gaps, cash-on-delivery collection on returned deliveries), 1 Low, and 1 Informational item documented rather than refactored (client-only role checks and a non-cryptographic password-hash fallback on plain HTTP).
+- Money/validation rules centralized into one domain module; automated tests added (12/12 passing), lint and production build passing, no dependencies added.
+- Anchored health score 47.5/100 — Critical, provisional (two areas Not Assessed, 20% weight excluded), explicitly Not Release Ready. Not-run checks named: visual/responsive widths, end-to-end daily workflow, real-device acceptance, integration tests, dependency audit, independent second-lane review.
+
+**Friction reported by the applying agent**
+- Server-side security rules (Sections 6.1–6.3) have no explicit proportionate exception path for a client-only multi-role app.
+- Git/CI-centric sections (10, 12) cannot be followed verbatim in a hosted AI workspace; the automated loop and independent reviewer lanes are not possible for a single agent, so it fell back to the Section 4 lifecycle.
+- Strict health anchors scored the project Critical immediately after fixing High findings, which can mislead without the not-run context.
+- The Standard's breadth forced a minimal subset choice to avoid over-documenting.
+
+**Status at last record:** not Stable; real-device acceptance and the not-run checks remain open.
+
 ## How to add a case
 
 Keep it short and evidence-based: project type and assurance level, what the loop caught, recorded costs, what failed or surprised, and current status with unverified items named. Anonymize customer/personal data and private repository details; name cases by app type, not project name. Negative results and false positives belong here too; a summary with only successes is marketing, not validation.
