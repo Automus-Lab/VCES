@@ -327,16 +327,25 @@ Review catches defects; structure prevents them. A new app SHOULD set up the app
 - [ ] **Global-change rule and asset versioning** — global styles/helpers/defaults change only with every consumer checked (step 5); where static assets are served, they are versioned so stale caches cannot mask a release, with a visible version marker where the platform allows.
 - [ ] **Collect-first and freeze gates** — findings are collected into one loop batch, device acceptance sits at milestones, and where a milestone acceptance gate is agreed, new features wait until that milestone passes it.
 
-### 12.7 Preventing micro-fix churn
+### 12.7 Micro-fix churn prevention framework
 
-Repeated small fixes found one at a time by the owner are a process defect, not bad luck. The loop MUST prevent them:
+Micro-fix churn is the pattern where small defects are found one at a time — usually by the owner — each triggering its own fix, version, and regression risk. It is a process defect with identifiable causes, and the loop MUST address the causes, not only the instances. This framework applies to any app type and scales with assurance level (Section 3.1); applicable dimensions only.
 
-- **Audit the whole surface before the batch, not the reported spot.** Before fixing UI/consistency defects, inventory the applicable surface — modules/screens × themes × states × languages that the app actually has, scaled to assurance level and risk — so same-class defects are collected once instead of discovered serially. A defect class is instances sharing one root cause or pattern (same label format, size, spacing, language behavior).
-- **Same-class sweep.** Fixing one instance of a defect class (a label format, a size, a spacing, a dual-language label) requires searching the whole app for every other instance and fixing or explicitly listing each one in the same batch. A batch that leaves a known same-class defect behind is not complete.
-- **Consistency has one source.** Apply Section 12.6 shared tokens/components to label formats and language behavior too: where dual-language or single-language labels are intended is decided once, recorded, and applied everywhere; per-module overrides are defects unless recorded with a reason.
-- **Change only what was asked.** The batch diff is checked against the owner's ask before release; unasked font, layout, spacing, or behavior changes are removed, not shipped as refinement.
-- **Restore test state.** Browser/device testing that changes settings (language, theme, data) restores the original state afterward; a test side effect must never look like an app change to the owner.
-- **Evidence before "done".** UI consistency claims require measurement or screenshots of a representative sample of the audited surface (every module, each applicable theme/language), not code inspection alone; what was not checked is named in the report.
+**Root causes to close**
+1. **Incomplete surface knowledge** — fixes target the reported spot because nobody inventoried the whole surface.
+2. **Per-screen implementation** — repeated values and patterns are re-implemented per module instead of shared, so they drift apart.
+3. **Partial same-class fixes** — one instance is fixed while identical instances elsewhere remain, guaranteeing the next report.
+4. **Unasked changes** — refinement changes ride along with fixes and create new defects the owner never requested.
+5. **Weak evidence** — consistency is claimed from code inspection, so visual/state defects survive to the owner.
+6. **State drift from testing** — test side effects (settings, language, theme, data) are left behind and look like app changes.
+
+**Framework — six layers, applied every batch.** Minimum for any batch: classify, sweep the class, check the diff against the ask, restore test state. Inventory audit depth and evidence sample expand with assurance level and batch risk — Basic: touched modules; Standard: every module in applicable themes/languages; Production: full applicable matrix including platforms.
+1. **Inventory:** maintain a surface map of the app — modules/screens × applicable themes × states (expanded, modal, hover, empty, error, loading) × languages × platforms. Audit against the map before the batch, not against the single reported spot.
+2. **Single source:** every repeated value or pattern (size, color, spacing, label format, language behavior, component behavior) has one definition (Section 12.6 tokens/components); overrides are defects unless recorded with a reason. Decisions such as dual- versus single-language labels are made once, recorded, and applied everywhere.
+3. **Classify:** group findings into defect classes — instances sharing one root cause or pattern (layout, label/language, state handling, data display, interaction, consistency). The class, not the instance, is the unit of work.
+4. **Sweep and batch:** fixing a class means searching the whole app for every instance and fixing or explicitly listing each one in the same batch (collect-first, Section 12.5). A batch leaving a known same-class instance behind is not complete. The diff is checked against the owner's ask; unasked changes are removed, not shipped.
+5. **Verify by evidence:** consistency claims require measurement or screenshots of a representative sample (every module, each applicable theme/language/platform), plus the automated tests of Section 9. What was not checked is named. Testing restores any state it changed.
+6. **Closure criteria and metrics:** a batch closes only when its classes are swept, evidence is recorded, and not-run items are named. Track owner-found defects per batch and same-class reopens with their context (batch size, testing depth); a rising trend prompts investigating which framework layer is weak, and fixing it joins the next batch.
 
 ## 13. Documentation baseline
 
