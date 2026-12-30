@@ -3,6 +3,7 @@
 All notable changes are recorded here. VCES uses Semantic Versioning for normative requirements.
 
 ## [Unreleased]
+- Case 4 friction fixes: recorded mixed-language pattern passes when uniform (Section 12.7); helper actions (export/backup/import/print/bulk) carry the same authorization check as primary actions (Section 6.1); browser-local storage write failures must fail loudly with a quota path and defined cross-tab conflict behavior (Section 8).
 
 ### Added
 - Validation-friction fixes: client-only security exception path (Section 6.1), hosted AI environment applicability by outcome (Section 10), whole-unit currency wording (Section 7), and health-score context plus rubric-version labeling (Engineering Health Check).
