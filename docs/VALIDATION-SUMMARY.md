@@ -22,6 +22,18 @@ A vibe-coded point-of-sale/inventory app for small shops, built and maintained b
 
 **Status at last record:** latest batch released for owner device test; not yet Stable. Device-test outcome pending — this summary will be updated when it is recorded, not assumed.
 
+## Case 2 — Web shop app with offline sync, Dec 2026
+
+A second, different project applied VCES from this repository through an AI coding environment (owner-directed, 2026-12-30), updating its governance documents from VCES v1.0.0 to v1.2.0 at the Production assurance level. Only documentation was changed; no dependencies or application source were modified in that pass.
+
+**What the application produced (owner-reported run summary, 2026-12-30)**
+- Anchored health score 62.5/100 — Needs improvement (provisional), explicitly marked Not Release Ready instead of claiming Stable.
+- Dependency audit findings surfaced with severity and scope: 5 open advisories, including a critical dev-server-only issue, a high runtime issue, and a high runtime spreadsheet-library issue with no upstream npm fix available — left for an owner decision rather than silently accepted.
+- Not-run checks named explicitly: real-browser storage/multi-tab tests, physical device/printer checks at 360/390/430px, load benchmarks, and host OS/kernel patch checks.
+- Existing evidence kept visible: 43/43 tests passing, lint, production build, and runtime smoke checks passing at the time of the run.
+
+**Lesson:** applying the Standard to a project it was not written for produced an honest provisional score, a blocked release claim, and a concrete owner decision list — in this run the evidence-honesty and not-run reporting rules were applied as written. The project remains not Stable at last record, with advisory disposition and the not-run checks still open.
+
 ## How to add a case
 
-Keep it short and evidence-based: project type and assurance level, what the loop caught, recorded costs, what failed or surprised, and current status with unverified items named. Anonymize customer/personal data and private repository details. Negative results and false positives belong here too; a summary with only successes is marketing, not validation.
+Keep it short and evidence-based: project type and assurance level, what the loop caught, recorded costs, what failed or surprised, and current status with unverified items named. Anonymize customer/personal data and private repository details; name cases by app type, not project name. Negative results and false positives belong here too; a summary with only successes is marketing, not validation.
