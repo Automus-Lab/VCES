@@ -32,6 +32,8 @@ A second, different project applied VCES from this repository through an AI codi
 - Not-run checks named explicitly: real-browser storage/multi-tab tests, physical device/printer checks at 360/390/430px, load benchmarks, and host OS/kernel patch checks.
 - Existing evidence kept visible: 43/43 tests passing, lint, production build, and runtime smoke checks passing at the time of the run.
 
+A follow-up evidence prompt (2026-12-30) added detail: earlier sync-integrity stages were fixed and test-verified under the Standard (server sync journal/backup, authoritative local baseline with idempotent reconciliation, a sync race — Critical/High, Sections 6.2–6.3, 7, 8), while open items include floating-point money math (Medium, Section 7), a missing double-tap idempotency key, and a legacy password-hash cost (Low). Per-area health ratings: Architecture 4, Code quality 4, Functionality 3, Security 2, Testing 3, Documentation 4, with Performance and DevOps Not Assessed. Friction reported: the Section 7 minor-unit rule against a whole-unit currency, host patch assessment impossible from inside a container (Sections 6.5–6.6), the device gate guaranteeing an agent alone cannot declare Stable, and the released-version versus unreleased-rubric split.
+
 **Lesson:** applying the Standard to a project it was not written for produced an honest provisional score, a blocked release claim, and a concrete owner decision list — in this run the evidence-honesty and not-run reporting rules were applied as written. The project remains not Stable at last record, with advisory disposition and the not-run checks still open.
 
 ## Case 3 — Browser-only POS app in an AI coding environment, Dec 2026
