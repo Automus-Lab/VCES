@@ -53,6 +53,19 @@ The Standard was applied from this repository inside a hosted AI coding environm
 
 **Status at last record:** not Stable; real-device acceptance and the not-run checks remain open.
 
+## Case 4 — Offline-first browser POS app in an AI coding environment, Dec 2026
+
+A second hosted-AI-environment application (owner-directed deep evidence prompt, 2026-12-30), Standard assurance level, read-only pass — no code modified. Figures are the applying agent's self-report, not independently re-verified.
+
+**What the application produced**
+- Anchored health score **60.0/100 provisional** (DevOps Not Assessed), explicitly Not Release Ready. The deep pass *lowered* the score from an earlier 73.3 provisional after uncovering open defects the first pass missed — the conservative-anchor rule working as written.
+- 3 open High findings with Standard mapping: storage writes silently swallowed on quota failure, confirming unsaved state (Sections 7/8); editing received/cancelled purchase orders without stock adjustment (Section 7); backup export actions missing the permission check the restore action has (Section 6.1). Mediums included stale-closure races, referential-integrity gaps on delete, missing SKU uniqueness, seeded demo accounts staying active after setup, partial bilingual UI with no language toggle (Sections 3.5/12.7), and a 14×14px touch target against the 44px guideline.
+- Evidence kept visible: 17/17 tests, type check clean, production build, dependency audit 0 Critical/High, live browser smoke across 8 modules in light/dark, checkout persistence across reload, and dashboard/report figures reconciling exactly. Not-run list named: mobile navigation for most modules, real devices, printer/scanner, storage-quota exhaustion, multi-tab conflicts, offline service-worker reload, keyboard/screen-reader audit, independent review.
+
+**Friction reported:** permission checks on helper actions are easy to forget under the client-only exception; no Git/CI/reviewer keeps DevOps Not Assessed; audit examples assume one package manager; the 44px guideline trades off against dense data toolbars; intentionally mixed-language labels leave pass/fail unclear under the language-consistency rule; released-version versus unreleased-rubric ambiguity when fetching the Standard.
+
+**Lesson:** a deeper second pass on the same project found High defects the first pass scored past, and the rubric forced the score down instead of letting the earlier figure stand. **Status at last record:** not Stable; High/Medium fixes and real-device sign-off open.
+
 ## How to add a case
 
 Keep it short and evidence-based: project type and assurance level, what the loop caught, recorded costs, what failed or surprised, and current status with unverified items named. Anonymize customer/personal data and private repository details; name cases by app type, not project name. Negative results and false positives belong here too; a summary with only successes is marketing, not validation.
