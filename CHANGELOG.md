@@ -5,6 +5,7 @@ All notable changes are recorded here. VCES uses Semantic Versioning for normati
 ## [Unreleased]
 
 ### Added
+- Micro-fix churn prevention (Section 12.7): whole-surface audit before the batch (module × theme × state × language), same-class sweep, one-source consistency including uniform language behavior, change-only-what-was-asked diff check, restore test state after browser/device testing, and measurement/screenshot evidence before claiming UI consistency.
 - Third validation case in `docs/VALIDATION-SUMMARY.md`: browser-only POS app applied in a hosted AI coding environment (2 High / 5 Medium findings fixed, 47.5/100 provisional, Not Release Ready), including friction the applying agent reported with client-only security rules, Git/CI-centric sections, and strict health anchors.
 - Second validation case in `docs/VALIDATION-SUMMARY.md`: a different project applied VCES v1.2.0 at Production level, producing a provisional 62.5/100 score, Not Release Ready status, named not-run checks, and an owner decision list for open dependency advisories.
 - Engineering Health Check rating anchors (evidence-based 0–5 definitions, claim-without-evidence cap) and Not assessed treatment (provisional normalized score, capped classification, gaps listed).

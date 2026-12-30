@@ -324,6 +324,17 @@ Review catches defects; structure prevents them. A new app SHOULD set up the app
 - [ ] **Global-change rule and asset versioning** — global styles/helpers/defaults change only with every consumer checked (step 5); where static assets are served, they are versioned so stale caches cannot mask a release, with a visible version marker where the platform allows.
 - [ ] **Collect-first and freeze gates** — findings are collected into one loop batch, device acceptance sits at milestones, and where a milestone acceptance gate is agreed, new features wait until that milestone passes it.
 
+### 12.7 Preventing micro-fix churn
+
+Repeated small fixes found one at a time by the owner are a process defect, not bad luck. The loop MUST prevent them:
+
+- **Audit the whole surface before the batch, not the reported spot.** Before fixing UI/consistency defects, inventory the applicable surface — modules/screens × themes × states × languages that the app actually has, scaled to assurance level and risk — so same-class defects are collected once instead of discovered serially. A defect class is instances sharing one root cause or pattern (same label format, size, spacing, language behavior).
+- **Same-class sweep.** Fixing one instance of a defect class (a label format, a size, a spacing, a dual-language label) requires searching the whole app for every other instance and fixing or explicitly listing each one in the same batch. A batch that leaves a known same-class defect behind is not complete.
+- **Consistency has one source.** Apply Section 12.6 shared tokens/components to label formats and language behavior too: where dual-language or single-language labels are intended is decided once, recorded, and applied everywhere; per-module overrides are defects unless recorded with a reason.
+- **Change only what was asked.** The batch diff is checked against the owner's ask before release; unasked font, layout, spacing, or behavior changes are removed, not shipped as refinement.
+- **Restore test state.** Browser/device testing that changes settings (language, theme, data) restores the original state afterward; a test side effect must never look like an app change to the owner.
+- **Evidence before "done".** UI consistency claims require measurement or screenshots of a representative sample of the audited surface (every module, each applicable theme/language), not code inspection alone; what was not checked is named in the report.
+
 ## 13. Documentation baseline
 
 Maintain documentation that the project actually needs. A concise README and useful agent instructions may be sufficient for a small project. Add PROJECT-STANDARD, PROJECT-STATUS, CONTRIBUTING, SECURITY, CHANGELOG, architecture, or development documents only when they solve a real coordination, security, operational, or maintenance need. Do not create empty documents or duplicate the standard just to satisfy a checklist. Keep maintained documentation accurate and relevant.
